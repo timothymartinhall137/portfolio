@@ -153,3 +153,11 @@ ul.better li { text-wrap: pretty; }
 
 @media (max-width: 600px) { .flow { display: none; } }
 p.intro { text-wrap: pretty; }
+
+.case-top .lede { max-width: 38em; }
+.case-list ol, .case-links { padding-left: 24px; margin: 28px 0 8px; max-width: 40em; }
+.case-list li, .case-links li { padding: 4px 0; }
+.case { max-width: 40em; padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+.case h2 { font-size: clamp(26px, 3.6vw, 34px); }
+.case p { margin-top: 14px; text-wrap: pretty; }
+.case-ask { text-align: left; margin-top: 44px; }

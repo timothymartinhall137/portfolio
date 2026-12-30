@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies · Timothy Hall</title>
+<meta name="description" content="Five short stories about running and fixing a book desk staffed by AI tools: what went wrong, how we found it, and what we changed.">
+<link rel="preload" href="fonts/EBGaramond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://timothymartinhall137.github.io/portfolio/case-studies.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Case studies · Timothy Hall">
+<meta property="og:image" content="https://timothymartinhall137.github.io/portfolio/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timothy Hall, with the covers of The Lion of Flanders, The Royal Lineages and The Adventures of Telemachus">
+<meta property="og:url" content="https://timothymartinhall137.github.io/portfolio/case-studies.html">
+<meta property="og:description" content="Five short stories about running and fixing a book desk staffed by AI tools: what went wrong, how we found it, and what we changed.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top case-top"><div class="wrap">
+<p class="eyebrow"><a href="index.html">Timothy Hall</a></p>
+<h1>How I run and fix the AI desk</h1>
+<p class="lede">I run a book production desk staffed by AI tools. I set the rules, make the decisions and sign off on the work. The AI tools do the work, including writing the code. These are five times something went wrong, and what we changed.</p>
+</div></header>
+<main id="main" class="wrap">
+<nav class="case-list" aria-label="Case studies"><ol>
+<li><a href="#empty-checks">The checks that passed when they had looked at nothing</a></li>
+<li><a href="#check-the-checkers">How we check the checkers</a></li>
+<li><a href="#wrong-place">The messages that went to the wrong place</a></li>
+<li><a href="#maps">The maps that ate the budget</a></li>
+<li><a href="#status-report">The report I stopped believing</a></li>
+</ol></nav>
+<article class="case" id="empty-checks">
+<h2>The checks that passed when they had looked at nothing</h2>
+<p>Every book goes through automated checks before I’m asked to approve it. A PASS was supposed to mean the file was good.</p>
+<p>Some checks said PASS on an empty file. They counted problems, found none, and passed. Not one of them asked, “Did I read anything?”</p>
+<p>So we tested the rest. We fed them blank pages, empty files and files they couldn’t read. Of the 86 checks we looked at, 61 could give a false pass.</p>
+<p>I said to fix all 61, and to prove every fix with a test that fails on the old version and passes on the new one. A repaired check that reads nothing has to say INCOMPLETE, never PASS.</p>
+<p>By December 28, 33 of the 61 were repaired and installed. Until the others are fixed, their PASS isn’t enough by itself.</p>
+</article>
+<article class="case" id="check-the-checkers">
+<h2>How we check the checkers</h2>
+<p>A translated French novel had been through dozens of versions and round after round of checks. It had passed two full comparisons with the original French. We were still finding serious errors, so we cut back on adding new checks and started testing the checkers.</p>
+<p>Now two AI readers check the whole book against the original, one of them clause by clause. We hide mistakes in their copies. If a reader misses one, that section gets read again.</p>
+<p>Two reads done this way found 27 errors the earlier ones had passed. In one, a count who badly wants his son at home had become a count who can’t stand having him there. That’s the opposite of what the author wrote, and it had passed both comparisons.</p>
+<p>All 27 are fixed in the text for the next edition. Now every translated book has to be read this way before its pages are laid out. The checkers have to pass a test too.</p>
+</article>
+<article class="case" id="wrong-place">
+<h2>The messages that went to the wrong place</h2>
+<p>I’d come home from work and sometimes find 30 or 40 pop-ups on my computer. I got tired of clearing them.</p>
+<p>Messages were going to the wrong place, too. Several AI systems share the work on my book projects, and they hand jobs to each other through shared folders. I decided it had to get fixed. So I set the rule: every message goes where it belongs, and every miss gets logged and fixed at its cause. Then I had the AI systems track down the problem and build the fix.</p>
+<p>For 12 days, alerts meant for my phone assistant had gone to a different bot, all because of an old instruction nobody had updated. The wider problem had other causes too. Nothing checked the address on a message. One name could mean two different things. Anything unclear was sent to me.</p>
+<p>Now everything uses one address list. A message with a missing or wrong address is stopped before it goes out, and a script looks for lost items every 10 minutes. So far, more than 90 posts have been turned back, counting repeat tries, for wrong addresses, missing details and other mistakes.</p>
+<p>It isn’t perfect. Some messages are still picked up late, so that’s what we’re working on.</p>
+</article>
+<article class="case" id="maps">
+<h2>The maps that ate the budget</h2>
+<p>Six of my history and adventure books needed better maps, so we started on all six at once. In two days, the AI systems used about 10 million tokens that we could measure. Not one new map had made it into a book.</p>
+<p>I told them, “The process is wrong,” and asked for a look back at every map. Most of the AI use we could measure was going to instructions and reviews, not to drawing. So I stopped every book but one.</p>
+<p>Part of it was on me. Fixing one label moved others, but I also kept changing the look, because I couldn’t say what I wanted until I saw it.</p>
+<p>So we built a map tool that places labels by rule and keeps each map editable. A small change takes minutes. Now I pick from cheap, rough sketches before anyone starts on finished art.</p>
+<p>The first map is approved, but the tool isn’t finished. A newer AI model still has to go over it, and I expect it to find more to fix. No new map is in a published book yet, and the others are on hold for now. That first one took 184 hours from start to first approval, counting the time to build the tool. About 80 of those hours were spent waiting on me.</p>
+</article>
+<article class="case" id="status-report">
+<h2>The report I stopped believing</h2>
+<p>One AI runs my book desk and sends me a status report. One morning it said my LinkedIn page still pointed to my old portfolio. I thought that was already done. We checked, and it was.</p>
+<p>If that line was wrong, what else was? I said that if the report couldn’t be trusted, something had to be done to fix it.</p>
+<p>A different AI checked all 81 open items against the actual records. Only 30 were right. Most of the rest were out of date, and 16 were finished jobs still listed as open.</p>
+<p>Now every item shows the date it was last checked. All it took was one line I didn’t believe.</p>
+</article>
+<p class="ask case-ask">Interested in AI workflow work? <a class="nowrap" href="mailto:timothyhall13785@gmail.com">Email me.</a></p>
+</main>
+<footer><div class="wrap">
+<p><a href="index.html">Back to the portfolio</a> · <a href="mailto:timothyhall13785@gmail.com">timothyhall13785@gmail.com</a> · <a href="https://www.linkedin.com/in/timothy-martin-hall/">LinkedIn</a></p>
+<p>Updated December 2026.</p>
+</div></footer>
+</body>
+</html>
