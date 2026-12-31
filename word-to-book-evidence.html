@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we checked, and what we found: 418 messy pages in, 283 clean pages out · Timothy Hall</title>
+<meta name="description" content="The evidence behind the case study “418 messy pages in, 283 clean pages out.”">
+<link rel="preload" href="fonts/EBGaramond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://timothymartinhall137.github.io/portfolio/word-to-book-evidence.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What we checked, and what we found: 418 messy pages in, 283 clean pages out · Timothy Hall">
+<meta property="og:description" content="The evidence behind the case study “418 messy pages in, 283 clean pages out.”">
+<meta property="og:url" content="https://timothymartinhall137.github.io/portfolio/word-to-book-evidence.html">
+<meta property="og:image" content="https://timothymartinhall137.github.io/portfolio/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timothy Hall, with the covers of The Lion of Flanders, The Royal Lineages and The Adventures of Telemachus">
+<style>
+.bcase { max-width: 960px; }
+.bcase .top-in { padding-top: 0; }
+.bcase h2 { font-size: clamp(25px, 3.2vw, 32px); margin-top: 38px; }
+.bcase p { margin-top: 12px; max-width: 42em; text-wrap: pretty; }
+.chain { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.chain li { position: relative; background: var(--panel); border: 1px solid var(--rule); border-top: 4px solid var(--muted); border-radius: 4px; padding: 12px 10px 14px; font-size: 14px; line-height: 1.4; }
+.chain b { display: block; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.15; margin: 4px 0 6px; }
+.chain i { font-style: normal; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.chain .me { border-top-color: var(--accent); background: var(--paper); border-left-color: var(--accent); border-right-color: var(--accent); border-bottom-color: var(--accent); }
+.chain .me i { color: var(--accent); }
+.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 42%; color: var(--muted); font-size: 17px; }
+@media (max-width: 900px) {
+  .chain { grid-template-columns: 1fr; gap: 24px; }
+  .chain li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -25px; }
+}
+.facts { margin: 26px 0 0; display: grid; grid-template-columns: 90px 1fr; gap: 8px 18px; max-width: 46em; font-size: 16px; }
+.facts dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.facts dd { margin: 0; }
+.verse { margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.verse div { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; font-size: 16px; line-height: 1.5; }
+.verse b { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.verse .last { border-color: var(--accent); background: var(--paper); }
+.bcase .figures b { font-size: 38px; }
+@media (max-width: 900px) { .verse { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: 8px; } }
+.bcase table { border-collapse: collapse; width: 100%; margin-top: 18px; font-size: 16px; line-height: 1.45; }
+.bcase th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--muted); padding: 6px 12px 6px 0; }
+.bcase td { vertical-align: top; border-bottom: 1px solid var(--rule); padding: 10px 14px 10px 0; }
+.t3 td:first-child, .tp td:first-child { white-space: nowrap; width: 110px; } .tv td:first-child { width: 190px; } .tp td:first-child { width: 70px; } .ts td:first-child { width: 300px; }
+.tv tr:last-child td { font-weight: 600; }
+.bcase h3 { margin-top: 34px; }
+.verse.one { grid-template-columns: 1fr; }
+@media (max-width: 700px) { .bcase thead { position: absolute; left: -9999px; } .bcase table, .bcase tbody, .bcase tr, .bcase td { display: block; } .bcase td, .bcase td:first-child { width: auto; border: 0; padding: 2px 0; } .bcase tr { border-bottom: 1px solid var(--rule); padding: 10px 0; } .bcase td::before { content: attr(data-h) ": "; color: var(--muted); font-size: 14px; } }
+.bcase h2 + details { margin-top: 18px; }
+.bcase details { border-top: 1px solid var(--rule); } .bcase details[open] { padding-bottom: 12px; }
+.bcase summary { cursor: pointer; font-weight: 600; padding: 12px 0; color: var(--accent); }
+.bcase details table tr:last-child, .bcase details table tr:last-child td { border-bottom: 0; }
+.bcase p.lede { margin-top: 18px; }
+.bcase .facts dt,.bcase .figures span,.bcase .chain i,.bcase .verse b,.bcase th,.bcase td::before { color:var(--ink); }
+.bcase .figures { grid-template-columns:repeat(3,1fr); } .chain b { font-size:20px; } .verse.two { grid-template-columns:repeat(2,1fr); }
+.said { border-left:4px solid var(--accent); padding:4px 0 4px 18px; margin:22px 0 0; font-family:var(--serif); font-size:22px; line-height:1.4; max-width:34em; }
+.cta { border:1px solid var(--accent); border-radius:6px; padding:18px 20px; margin-top:40px; font-size:19px; } .cta p { margin:0 0 6px; }
+.bars { margin-top:20px; display:grid; gap:12px; } .bars div { font-size:16px; } .bars i { display:block; height:22px; background:var(--muted); border-radius:3px; margin-top:4px; } .bars .now i { background:var(--accent); }
+.bcase figure { margin:22px 0 0; } .bcase figure img { width:100%; height:auto; border:1px solid var(--rule); } .bcase figcaption { font-size:15px; margin-top:6px; }
+@media (max-width:700px) { .bcase .figures,.verse.two { grid-template-columns:1fr; } }
+.pair { display:grid; grid-template-columns:1fr 1.5fr; gap:20px; align-items:start; margin-top:22px; } .pair figure { margin:0; } @media (max-width:700px) { .pair { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top case-top"><div class="wrap bcase">
+<p class="eyebrow"><a href="index.html">Timothy Hall</a> · Evidence</p>
+<h1>What we checked, and what we found</h1>
+<p class="lede">We locked the print book’s pass marks before we built it. The ebook’s were added later, before we built the ebook.</p>
+<p><a href="word-to-book.html">Back to the case study</a></p>
+</div></header>
+<main id="main" class="wrap bcase">
+<h2>The results</h2><table><thead><tr><th scope="col">What we checked</th><th scope="col">Result</th></tr></thead><tbody><tr><td data-h="What we checked">Words in the print book</td><td data-h="Result">0 real differences from the source, after the approved changes</td></tr><tr><td data-h="What we checked">Words in the ebook</td><td data-h="Result">0 real differences from the print book</td></tr><tr><td data-h="What we checked">Footnotes</td><td data-h="Result">37 typed footnotes rebuilt as real ones, plus 2 new ones we added. All 39 links work both ways in the ebook.</td></tr><tr><td data-h="What we checked">Clean-up</td><td data-h="Result">322 typed page headers and 27 printer’s marks removed</td></tr><tr><td data-h="What we checked">Changes on the practice list</td><td data-h="Result">All 7 are in the book</td></tr><tr><td data-h="What we checked">Ebook on different screens</td><td data-h="Result">672 screenshots at different sizes and settings: 0 failures, 2 warnings</td></tr><tr><td data-h="What we checked">Page spacing</td><td data-h="Result">1 FAIL left in place, because that check can’t see footnotes. The one that can passed.</td></tr></tbody></table><p>We also ran a second ebook checker for accessibility. It found 3 serious problems in the page markers. After we fixed them, it found 0.</p><h2>Some of the practice changes</h2><table><thead><tr><th scope="col">The request</th><th scope="col">What we did</th></tr></thead><tbody><tr><td data-h="The request">Fix “Minster”</td><td data-h="What we did">It’s “Minister” now.</td></tr><tr><td data-h="The request">Fix a date in a footnote</td><td data-h="What we did">1773 became 1793.</td></tr><tr><td data-h="The request">Add a dedication</td><td data-h="What we did">It’s on its own page after the copyright page.</td></tr><tr><td data-h="The request">Move the glossary</td><td data-h="What we did">It’s now before the preface, and the contents page shows it.</td></tr></tbody></table><h2>It took more than one try</h2><p>It took seven rounds. Most of that was about how the pages looked, like lines with too much space between words. The steps we wrote are saved, so the next book doesn’t start from nothing.</p><h2>The same book, tested again</h2><p>The work above was done December 9 to 11. On December 22, we used the same 283-page book to test our new PDF export, and it passed the first time. A second book failed at first, then passed that page check after we fixed the tool.</p><h2>What this page doesn’t prove</h2><p>One practice job can’t show us every kind of messy file. “0 real differences” means we looked at what the comparison found and none of it was a lost or changed word.</p>
+<div class="cta"><p>Interested in AI workflow work? <a class="nowrap" href="mailto:timothyhall13785@gmail.com">Email me.</a></p><p><a href="word-to-book.html">Back to the case study</a></p></div>
+</main>
+<footer><div class="wrap bcase"><p>“We” means me and the AI tools I run. Counts are from the job’s final report, December 11, 2026.</p>
+<p><a href="case-studies.html">More case studies</a> · <a href="mailto:timothyhall13785@gmail.com">timothyhall13785@gmail.com</a> · <a href="https://www.linkedin.com/in/timothy-martin-hall/">LinkedIn</a></p></div></footer>
+</body>
+</html>
