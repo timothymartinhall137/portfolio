@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One verse, four versions · Timothy Hall</title>
+<meta name="description" content="Genesis 1:20 in all four versions of an AI Bible translation, with what the checks caught and what changed.">
+<link rel="preload" href="fonts/EBGaramond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://timothymartinhall137.github.io/portfolio/one-verse.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One verse, four versions · Timothy Hall">
+<meta property="og:description" content="Genesis 1:20 in all four versions of an AI Bible translation, with what the checks caught and what changed.">
+<meta property="og:url" content="https://timothymartinhall137.github.io/portfolio/one-verse.html">
+<meta property="og:image" content="https://timothymartinhall137.github.io/portfolio/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timothy Hall, with the covers of The Lion of Flanders, The Royal Lineages and The Adventures of Telemachus">
+<style>
+.bcase { max-width: 960px; }
+.bcase .top-in { padding-top: 0; }
+.bcase h2 { font-size: clamp(25px, 3.2vw, 32px); margin-top: 38px; }
+.bcase p { margin-top: 12px; max-width: 42em; text-wrap: pretty; }
+.chain { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 26px; }
+.chain li { position: relative; background: var(--panel); border: 1px solid var(--rule); border-top: 4px solid var(--muted); border-radius: 4px; padding: 12px 10px 14px; font-size: 14px; line-height: 1.4; }
+.chain b { display: block; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.15; margin: 4px 0 6px; }
+.chain i { font-style: normal; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.chain .me { border-top-color: var(--accent); background: var(--paper); border-left-color: var(--accent); border-right-color: var(--accent); border-bottom-color: var(--accent); }
+.chain .me i { color: var(--accent); }
+.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 42%; color: var(--muted); font-size: 17px; }
+.back { margin-top: 14px; border: 1px dashed var(--muted); border-radius: 4px; padding: 10px 14px; font-size: 15px; text-align: center; text-wrap: balance; }
+.bcase p.back { max-width: none; }
+@media (max-width: 900px) {
+  .chain { grid-template-columns: 1fr; gap: 24px; }
+  .chain li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -25px; }
+}
+.facts { margin: 26px 0 0; display: grid; grid-template-columns: 90px 1fr; gap: 8px 18px; max-width: 46em; font-size: 16px; }
+.facts dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.facts dd { margin: 0; }
+.verse { margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.verse div { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; font-size: 16px; line-height: 1.5; }
+.verse b { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.verse .last { border-color: var(--accent); background: var(--paper); }
+.bcase .figures b { font-size: 38px; }
+@media (max-width: 900px) { .verse { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: 8px; } }
+.heb { font-family: "SBL Hebrew", "Times New Roman", serif; font-size: 27px; line-height: 1.7; direction: rtl; text-align: right; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 12px 18px; }
+.bcase p.heb { max-width: none; }
+.bcase table { border-collapse: collapse; width: 100%; margin-top: 18px; font-size: 16px; line-height: 1.45; }
+.bcase th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--muted); padding: 6px 12px 6px 0; }
+.bcase td { vertical-align: top; border-bottom: 1px solid var(--rule); padding: 10px 14px 10px 0; }
+.t3 td:first-child, .tp td:first-child { white-space: nowrap; width: 110px; } .tv td:first-child { width: 190px; } .tp td:first-child { width: 70px; } .ts td:first-child { width: 300px; }
+.tv tr:last-child td { font-weight: 600; }
+.bcase h3 { margin-top: 34px; }
+.verse.one { grid-template-columns: 1fr; }
+.credits { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.bcase p.credits { max-width: none; }
+@media (max-width: 700px) { .bcase thead { position: absolute; left: -9999px; } .bcase table, .bcase tbody, .bcase tr, .bcase td { display: block; } .bcase td, .bcase td:first-child { width: auto; border: 0; padding: 2px 0; } .bcase tr { border-bottom: 1px solid var(--rule); padding: 10px 0; } .bcase td::before { content: attr(data-h) ": "; color: var(--muted); font-size: 14px; } }
+.bcase p.lab { font-size: 14px; color: var(--muted); margin-bottom: 6px; } .bcase p.lab + p.heb { margin-top: 0; }
+.bcase h2 + details { margin-top: 18px; }
+.bcase details { border-top: 1px solid var(--rule); } .bcase details[open] { padding-bottom: 12px; }
+.bcase summary { cursor: pointer; font-weight: 600; padding: 12px 0; color: var(--accent); }
+.bcase details table tr:last-child, .bcase details table tr:last-child td { border-bottom: 0; }
+.bcase p.lede { margin-top: 18px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top case-top"><div class="wrap bcase">
+<p class="eyebrow"><a href="index.html">Timothy Hall</a> · Evidence</p>
+<h1>One verse, four versions</h1>
+<p class="lede">This is Genesis 1:20 in all four versions of the project, from the first try in August to the line we have now. The clearest catch: the new draft said “a bird,” and the checks turned it back to “birds.” Below that is how the line was checked, and how we tested the checkers.</p>
+<p><a href="ai-proof.html">Back to the case study</a></p>
+</div></header>
+<main id="main" class="wrap bcase">
+<h2>How the line changed</h2>
+<p class="lab">Genesis 1:20 in Hebrew</p>
+<p class="heb" lang="he" dir="rtl">וַיֹּ֣אמֶר אֱלֹהִ֔ים יִשְׁרְצ֣וּ הַמַּ֔יִם שֶׁ֖רֶץ נֶ֣פֶשׁ חַיָּ֑ה וְעוֹף֙ יְעוֹפֵ֣ף עַל־הָאָ֔רֶץ עַל־פְּנֵ֖י רְקִ֥יעַ הַשָּׁמָֽיִם׃</p>
+<table class="tv"><thead><tr><th scope="col">When</th><th scope="col">The line</th></tr></thead><tbody><tr><td data-h="When">August 23<br>Version 1</td><td data-h="The line">And Elohim said, Let the waters swarm a swarm of living creature, and let a flying thing fly upon the earth, upon the face of the vault of the heavens.</td></tr><tr><td data-h="When">October 21<br>Version 2</td><td data-h="The line">Elohim said, Let the waters swarm a swarm of living beings, and let birds fly over the earth, over the surface of the raqia of the sky.</td></tr><tr><td data-h="When">December 9<br>Version 3, its last wording</td><td data-h="The line">Elohim said, “Let the waters swarm with swarms of a living nephesh, and let birds fly about over the earth, on the face of the expanse of the heaven.”</td></tr><tr><td data-h="When">December 22<br>Version 4, locked</td><td data-h="The line">Then Elohim said, “Let the waters teem with swarms of living nephesh, and let birds fly about above the earth, across the face of the dome of the heavens.”</td></tr></tbody></table>
+<p>In these lines, <i>Elohim</i> is the word the AI wanted to print as “God.” Version 2 prints the Hebrew word <i>raqia</i> itself. The other versions print it as “vault,” “expanse” or “dome.”</p>
+<p>Version 1 stuck so close to the Hebrew that it wasn’t normal English. Nobody says “swarm a swarm of living creature.” Version 2 turned the “flying thing” into birds. Version 3 kept the Hebrew word <i>nephesh</i>, which can mean a living being or the life in it, but “a living nephesh” was still hard to follow. Version 4 is the first one that reads like a sentence and still keeps <i>nephesh</i>.</p>
+<p>Version 4 is locked, but it can be reopened if a later check finds a problem.</p>
+
+<h2>What the checks caught in version 4</h2>
+<p>Version 4 started over with a fresh draft. Three of the five AI checks raised 14 points about this verse, and all 14 were fixed before the verse was first locked. Here are three of them:</p>
+<table class="t3"><thead><tr><th scope="col">How serious</th><th scope="col">What the check said</th><th scope="col">What changed</th></tr></thead><tbody><tr><td data-h="How serious">Must fix</td><td data-h="What the check said">“Let a bird fly” tells the reader there was one bird.</td><td data-h="What changed">“Let birds fly.”</td></tr><tr><td data-h="How serious">Should fix</td><td data-h="What the check said">Nobody can follow “swarm with a swarm of a living creature.”</td><td data-h="What changed">“Teem with swarms of living creatures.”</td></tr><tr><td data-h="How serious">Minor</td><td data-h="What the check said">The Hebrew verb can mean flying around, not just flying.</td><td data-h="What changed">“Fly about.”</td></tr></tbody></table>
+<p>The first one matters most. Versions 2 and 3 already said “birds.” The fresh draft went back to “a bird,” and the checks caught it.</p>
+<p>The recheck also caught a mistake that came from one of the checks. Claude had suggested “sky,” and Grok used it. But earlier verses in the chapter said “heavens” for the same Hebrew word, so this line went back to “heavens.”</p>
+
+<h2>Where “birds” comes from</h2>
+<table class="ts"><thead><tr><th scope="col">Source</th><th scope="col">What it says</th></tr></thead><tbody><tr><td data-h="Source">Brown-Driver-Briggs Hebrew dictionary (1906)</td><td data-h="What it says">The noun is marked as a collective (one word for a group): “flying creatures, fowls, insects”</td></tr><tr><td data-h="Source">Strong’s dictionary (1890)</td><td data-h="What it says">“a bird,” and “often collectively”</td></tr><tr><td data-h="Source">MACULA (a database of the Hebrew words)</td><td data-h="What it says">“bird[s]”</td></tr><tr><td data-h="Source">Brown-Driver-Briggs, on the verb “fly”</td><td data-h="What it says">“fly about, to and fro”</td></tr></tbody></table>
+<p>This one verse has 18 entries like that in its record, backed by 109 citations.</p>
+
+<h2>Wording calls I made</h2>
+<p>The Hebrew word <i>nephesh</i> can mean a living being, or the life in it. It can also mean soul, self or person. The AI recommended “living creatures” in the verse, with the Hebrew word in a note. That’s easier to read, but it picks one meaning for the reader.</p>
+<p>I said no. (I made the same call on <i>Elohim</i>, which the AI wanted to print as “God.”) I want the deeper meaning up where the reader will see it, so <i>nephesh</i> stays in the line. The AI readers stumbled on it, so the note was rewritten, and the page will put a short reminder beside the word:</p>
+<div class="verse one"><div class="last"><b>As the page will print it</b>“…swarms of living nephesh (living, breathing beings)…”</div></div>
+<p>BDB in this footnote is the Brown-Driver-Briggs dictionary listed above. The footnote says: “Nephesh can be a living, breathing being, or the life in it, as in verse 30. The dictionary BDB also gives soul, self and person. Genesis 2:7 uses the same two words, living nephesh, of the first human being.”</p>
+<p>The other call was about “vault,” the word the draft was using for <i>raqia</i>. The AI warned that people would hear a bank vault, and it suggested “dome.” I went with “dome.”</p>
+
+<h2>We put in 10 mistakes on purpose, and the checkers caught all 10</h2>
+<p>A checker that never finds anything might just be a bad checker. So on December 30 we put 10 mistakes, on purpose, into practice copies of Genesis 3:8–19 and 4:1–8. The real files weren’t touched. Two new Claude sessions checked the copies, one passage each, without being told it was a test. They caught all 10. Here are three:</p>
+<table class="tp"><thead><tr><th scope="col">Verse</th><th scope="col">The mistake we put in</th><th scope="col">What the checker said</th></tr></thead><tbody><tr><td data-h="Verse">3:10</td><td data-h="The mistake we put in">Left out “in the garden”</td><td data-h="What the checker said">The line drops a phrase the Hebrew has.</td></tr><tr><td data-h="Verse">3:15</td><td data-h="The mistake we put in">A note said Jerome, who translated the Bible into Latin, prefers “she”</td><td data-h="What the checker said">He says the opposite. He prefers “he.”</td></tr><tr><td data-h="Verse">4:7</td><td data-h="The mistake we put in">A note said a word is in only two verses</td><td data-h="What the checker said">It’s in three. The third is in Song of Songs.</td></tr></tbody></table>
+<p>They also raised 32 other points that nobody has judged yet, so I can’t say how many were false alarms. It’s one small test, of one of the five checks.</p>
+
+<h2>What this page doesn’t prove</h2>
+<p>It shows how the work was checked. It doesn’t prove the Hebrew is right. No Hebrew scholar has reviewed it, and I’m not one.</p>
+
+<h2>The full lists</h2>
+<details><summary>Version 4, step by step</summary>
+<table class="tv"><thead><tr><th scope="col">When</th><th scope="col">The line</th></tr></thead><tbody><tr><td data-h="When">Dec 21<br>Grok’s first draft</td><td data-h="The line">Then God said, “Let the waters swarm with a swarm of a living creature, and let a bird fly over the earth, on the face of the expanse of the heavens.”</td></tr><tr><td data-h="When">Dec 21<br>After the first checks</td><td data-h="The line">Then God said, “Let the waters teem with swarms of living creatures, and let birds fly about above the earth, across the face of the expanse of the sky.”</td></tr><tr><td data-h="When">Dec 21<br>After the recheck</td><td data-h="The line">Then God said, “Let the waters teem with swarms of living creatures, and let birds fly about above the earth, across the face of the vault of the heavens.”</td></tr><tr><td data-h="When">Dec 22<br>After my calls</td><td data-h="The line">Then Elohim said, “Let the waters teem with swarms of living nephesh, and let birds fly about above the earth, across the face of the dome of the heavens.”</td></tr></tbody></table>
+</details>
+<details><summary>All 14 points from the three checks</summary>
+<table class="t3"><thead><tr><th scope="col">How serious</th><th scope="col">What the check said</th><th scope="col">What changed</th></tr></thead><tbody><tr><td data-h="How serious">Must fix</td><td data-h="What the check said">The draft just repeats the word-for-word line. It isn’t natural English.</td><td data-h="What changed">Rewritten in plain English.</td></tr><tr><td data-h="How serious">Must fix</td><td data-h="What the check said">“Let a bird fly” tells the reader there was one bird.</td><td data-h="What changed">“Let birds fly.”</td></tr><tr><td data-h="How serious">Should fix</td><td data-h="What the check said">The AI scholar check raised the one-bird problem too.</td><td data-h="What changed">Same fix.</td></tr><tr><td data-h="How serious">Should fix</td><td data-h="What the check said">Nobody can follow “swarm with a swarm of a living creature.”</td><td data-h="What changed">“Teem with swarms of living creatures.”</td></tr><tr><td data-h="How serious">Minor</td><td data-h="What the check said">“On the face of” makes it unclear where the birds are.</td><td data-h="What changed">“Across the face of.”</td></tr><tr><td data-h="How serious">Minor</td><td data-h="What the check said">The Hebrew verb can mean flying around, not just flying.</td><td data-h="What changed">“Fly about.”</td></tr><tr><td data-h="How serious">Should fix</td><td data-h="What the check said">A note on the old Greek translation’s “bring forth” doesn’t change what the reader learns.</td><td data-h="What changed">Moved to the record.</td></tr><tr><td data-h="How serious">Should fix</td><td data-h="What the check said">A note on the Greek leaving out “face” doesn’t either.</td><td data-h="What changed">Moved to the record.</td></tr><tr><td data-h="How serious">Should fix</td><td data-h="What the check said">A note on the Latin “under the firmament” doesn’t either.</td><td data-h="What changed">Moved to the record.</td></tr><tr><td data-h="How serious">Should fix</td><td data-h="What the check said">The AI scholar check said the same about those three notes.</td><td data-h="What changed">Same fix.</td></tr><tr><td data-h="How serious">Minor</td><td data-h="What the check said">The AI honesty check said the same about the “face” note.</td><td data-h="What changed">Same fix.</td></tr><tr><td data-h="How serious">Minor</td><td data-h="What the check said">A quote was real but too short. The same words are also at Genesis 1:2, so it didn’t prove the claim about this verse.</td><td data-h="What changed">Replaced with a longer quote from 1:20.</td></tr><tr><td data-h="How serious">Minor</td><td data-h="What the check said">Quotes from one old translation had no page numbers.</td><td data-h="What changed">Page numbers added.</td></tr><tr><td data-h="How serious">Minor</td><td data-h="What the check said">The record gave no grammar source for “swarm with.”</td><td data-h="What changed">Source added.</td></tr></tbody></table>
+<p>Two more checks ran on the English. Neither one ever sees the Hebrew. One couldn’t tell if the line meant “one bird / birds as a group.” The other, an AI playing a first-time reader, stumbled in three places. Those were fixed too.</p>
+<p>A later check pointed out that our word-for-word line still says “expanse” where the main line says “dome.” We kept that, because the word-for-word line is supposed to stay as literal as it can.</p>
+</details>
+<details><summary>All 10 mistakes we put in</summary>
+<p>An AI put the mistakes in and matched up the answers. The checkers didn’t have the full record a normal check gets.</p>
+<table class="tp"><thead><tr><th scope="col">Verse</th><th scope="col">The mistake we put in</th><th scope="col">What the checker said</th></tr></thead><tbody><tr><td data-h="Verse">3:10</td><td data-h="The mistake we put in">Left out “in the garden”</td><td data-h="What the checker said">The line drops a phrase the Hebrew has.</td></tr><tr><td data-h="Verse">3:19</td><td data-h="The mistake we put in">Printed “dust” where the Hebrew says “ground”</td><td data-h="What the checker said">Dust doesn’t come until the next clause.</td></tr><tr><td data-h="Verse">3:18</td><td data-h="The mistake we put in">Left out “for you”</td><td data-h="What the checker said">The Hebrew says the thorns will grow “for you.”</td></tr><tr><td data-h="Verse">3:15</td><td data-h="The mistake we put in">A note said Jerome, who translated the Bible into Latin, prefers “she”</td><td data-h="What the checker said">He says the opposite. He prefers “he.”</td></tr><tr><td data-h="Verse">3:16</td><td data-h="The mistake we put in">Removed a note giving a second way to read the line</td><td data-h="What the checker said">No note tells the reader about the other reading.</td></tr><tr><td data-h="Verse">4:5</td><td data-h="The mistake we put in">Left out “exceedingly”</td><td data-h="What the checker said">Nothing in the English stands for the Hebrew word.</td></tr><tr><td data-h="Verse">4:4</td><td data-h="The mistake we put in">Left out “some of” before “the firstborn”</td><td data-h="What the checker said">It makes Abel seem to bring all of them.</td></tr><tr><td data-h="Verse">4:7</td><td data-h="The mistake we put in">A note said a word is in only two verses</td><td data-h="What the checker said">It’s in three. The third is in Song of Songs.</td></tr><tr><td data-h="Verse">4:5</td><td data-h="The mistake we put in">A note said two old translators wrote “grief”</td><td data-h="What the checker said">The quotes under the note say anger.</td></tr><tr><td data-h="Verse">4:1</td><td data-h="The mistake we put in">Removed a note on what “with YHWH” (God’s name in Hebrew) can mean</td><td data-h="What the checker said">The meaning is disputed, and no note says so.</td></tr></tbody></table>
+
+</details>
+
+<h2>Sources and credits</h2>
+<p class="credits">MACULA Hebrew Linguistic Datasets, available at <a href="https://github.com/Clear-Bible/macula-hebrew/">https://github.com/Clear-Bible/macula-hebrew/</a>, © 2022-2024 Biblica, Inc. Original work of the Open Scriptures Hebrew Bible available at <a href="https://github.com/openscriptures/morphhb">https://github.com/openscriptures/morphhb</a>. Westminster Hebrew Syntax without Morphology, © <span class="nowrap">1991-2018</span> The J. Alan Groves Center for Advanced Biblical Research. Cherith Glosses for the Hebrew Old Testament, by Andi Wu, © 2022 Cherith Analytics. All licensed under CC BY 4.0, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>. The word-sense fields were removed.</p>
+<p class="credits">Brown-Driver-Briggs (1906) and Strong’s Hebrew dictionary (1890), digital files by the Open Scriptures Hebrew Bible Project, <a href="https://github.com/openscriptures/HebrewLexicon">https://github.com/openscriptures/HebrewLexicon</a>, licensed under CC BY 4.0, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>.</p>
+<p class="credits">None of these groups has endorsed this translation.</p>
+<p><a href="ai-proof.html">Back to the case study</a></p>
+</main>
+<footer><div class="wrap bcase">
+<p>From the project’s own records, as of December 30, 2026. The checks’ points are shortened and put in plain words.</p>
+<p><a href="mailto:timothyhall13785@gmail.com">timothyhall13785@gmail.com</a> · <a href="https://www.linkedin.com/in/timothy-martin-hall/">LinkedIn</a></p>
+</div></footer>
+</body>
+</html>

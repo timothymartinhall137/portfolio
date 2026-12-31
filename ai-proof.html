@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting AI to prove what it says · Timothy Hall</title>
+<meta name="description" content="How I run an AI Bible translation: it has to show its sources, its work gets checked, and we test the checker.">
+<link rel="preload" href="fonts/EBGaramond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://timothymartinhall137.github.io/portfolio/ai-proof.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Getting AI to prove what it says · Timothy Hall">
+<meta property="og:description" content="How I run an AI Bible translation: it has to show its sources, its work gets checked, and we test the checker.">
+<meta property="og:url" content="https://timothymartinhall137.github.io/portfolio/ai-proof.html">
+<meta property="og:image" content="https://timothymartinhall137.github.io/portfolio/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Timothy Hall, with the covers of The Lion of Flanders, The Royal Lineages and The Adventures of Telemachus">
+<style>
+.bcase { max-width: 960px; }
+.bcase .top-in { padding-top: 0; }
+.bcase h2 { font-size: clamp(25px, 3.2vw, 32px); margin-top: 38px; }
+.bcase p { margin-top: 12px; max-width: 42em; text-wrap: pretty; }
+.chain { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 26px; }
+.chain li { position: relative; background: var(--panel); border: 1px solid var(--rule); border-top: 4px solid var(--muted); border-radius: 4px; padding: 12px 10px 14px; font-size: 14px; line-height: 1.4; }
+.chain b { display: block; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.15; margin: 4px 0 6px; }
+.chain i { font-style: normal; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.chain .me { border-top-color: var(--accent); background: var(--paper); border-left-color: var(--accent); border-right-color: var(--accent); border-bottom-color: var(--accent); }
+.chain .me i { color: var(--accent); }
+.chain li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; top: 42%; color: var(--muted); font-size: 17px; }
+.back { margin-top: 14px; border: 1px dashed var(--muted); border-radius: 4px; padding: 10px 14px; font-size: 15px; text-align: center; text-wrap: balance; }
+.bcase p.back { max-width: none; text-wrap: balance; }
+@media (max-width: 900px) {
+  .chain { grid-template-columns: 1fr; gap: 24px; }
+  .chain li:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -25px; }
+}
+.facts { margin: 26px 0 0; display: grid; grid-template-columns: 90px 1fr; gap: 8px 18px; max-width: 46em; font-size: 16px; }
+.facts dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.facts dd { margin: 0; }
+.verse { margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.verse div { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; font-size: 16px; line-height: 1.5; }
+.verse b { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.verse .last { border-color: var(--accent); background: var(--paper); }
+.bcase .figures b { font-size: 38px; }
+@media (max-width: 900px) { .verse { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: 8px; } }
+.bcase p.lede { margin-top: 18px; }
+.bcase p.case-ask { margin-top: 44px; }
+@media (min-width: 901px) { .chain i { display: flex; align-items: flex-end; min-height: 2.8em; } }
+@media (max-width: 360px) { .bcase .figures b { font-size: 28px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top case-top"><div class="wrap bcase">
+<p class="eyebrow"><a href="index.html">Timothy Hall</a> · Case study</p>
+<h1>Getting AI to prove what it says</h1>
+<p class="lede">AI can sound sure when it’s wrong. I run a workflow that makes it show its sources, then checks its work. The test case is a hard one: a Bible translation built by AI, which I edit. My first rule is that the translation never tells a lie. It took four versions to get to the workflow I use now.</p>
+<dl class="facts">
+<dt>My part</dt><dd>I set the rules, decide what has to be checked, make the big wording calls, and edit the English. AI tools do the translating and write the scripts.</dd>
+<dt>Tools</dt><dd>Two AI tools, Grok and Claude, plus Python scripts. Grok writes the draft and Claude checks it. Both make fixes. The scripts gather the sources and block anything that fails.</dd>
+<dt>Time</dt><dd>August 2026 to now</dd>
+<dt>So far</dt><dd>Genesis 1 to 5 drafted, checked and locked. (Locked means finished, unless we find a reason to reopen it.) Not published, and not yet reviewed by a Hebrew scholar.</dd>
+</dl>
+</div></header>
+<main id="main" class="wrap bcase">
+<div class="figures">
+<div><b>138</b><span>verses drafted, checked and locked</span></div>
+<div><b>8 days</b><span>to do those five chapters in the current version, December 20 to 27</span></div>
+<div><b>522</b><span>points raised in checking Genesis 1, big and small: 456 fixed, 66 not changed as asked, with a written reason</span></div>
+<div><b>10 of 10</b><span>mistakes we put in on purpose, all caught in our latest small test. An earlier, different test caught 8 of 10.</span></div>
+</div>
+
+<ol class="chain" aria-label="How a passage moves through the workflow">
+<li><i>Script</i><b>Gather</b>Pulls the Hebrew, the dictionaries and the ancient translations for one passage.</li>
+<li><i>Grok</i><b>Draft</b>Works out the meaning, then writes a word-for-word line and a plain English one.</li>
+<li><i>Claude</i><b>Check</b>Five separate checks. Two read only the English, on purpose, and never see the Hebrew.</li>
+<li><i>Grok and Claude</i><b>Fix</b>Each point is fixed, or we keep our choice and write down why. Claude rechecks every round.</li>
+<li class="me"><i>Me</i><b>Decide</b>The big wording calls come to me.</li>
+<li><i>Script</i><b>Lock</b>Nothing locks until every script check passes.</li>
+</ol>
+<p class="back">Then a new Claude session, with no history on the project, checks the locked passage. If it finds a real problem, the passage is unlocked and fixed.</p>
+
+<h2>One line, start to finish</h2>
+<p>This is from Genesis 1:20, the day the birds are made.</p>
+<div class="verse">
+<div><b>Grok’s first draft, current version</b>“…and let a bird fly over the earth…”</div>
+<div><b>Claude’s flag</b>That tells the reader there was one bird. The Hebrew word stands for birds as a group.</div>
+<div class="last"><b>The locked line</b>“…and let birds fly about above the earth…”</div>
+</div>
+<p>Behind each verse is a record that matches the Hebrew to the English and shows the source for each claim. If no source was found, it says so. If a quote isn’t in the source it names, a script stops it. If the sources disagree, the notes give the readings and don’t pick a winner.</p>
+<p><a href="one-verse.html">See this verse in all four versions, from August to now, and how it was checked.</a></p>
+
+<h2>Where else this applies</h2>
+<p>Most companies will never need Genesis translated. But they’ll use AI on work where a wrong answer can sound right. The same habits apply: make it show its source, have something else check it, test the checker, and leave the hard calls to a person.</p>
+
+<h2>We tested the checker, too</h2>
+<p>We put 10 mistakes, on purpose, into a test copy of Genesis 1 to see if Claude would find them. The first score said Claude passed, but the scoring was too easy. Scored properly, it caught 8 of 10 and failed. Our instructions had no rule for either one it missed, so I made the call and the rule went in. We reran two of the three sections with the new rule, and the score came to 9 of 10. That passed.</p>
+<p>On December 30, an AI put 10 new mistakes, on purpose, into practice copies of 20 verses from Genesis 3 and 4. Two new Claude sessions checked those verses without being told there was a test. They caught all 10. They also raised 32 other points that nobody has judged yet. It’s one small test of one of the five checks, so I’m not calling the checker perfect.</p>
+
+<h2>Where the new version slipped, and what we changed</h2>
+<p>An AI compared the new Genesis 1 with the old one, verse by verse. It found ten places where they really disagreed. Most were wording choices, and two of those came to me. But three were our own doing. In those three, Grok’s first draft had the line right, then Grok broke it while fixing something else. A recheck missed two of those, and nobody had rechecked the third.</p>
+<p>Now every round of fixes gets rechecked, and a script lists any words that moved or changed.</p>
+
+<h2>It took four tries</h2>
+<p>A few early pages were thrown out. After that, the first version got through 146 verses. The second started from scratch on purpose, so it couldn’t read the first one. It finished 45 in about five weeks. At that pace, the whole Bible would take about 70 years. The third was faster and reached 184, but the rules kept changing and sending us back to verses we’d finished.</p>
+<p>So I stopped, had the main system built, and then went back to verse one. The fourth version locked its first 138 verses in eight days. So it’s faster. That doesn’t prove it’s right. The rules still changed along the way, and we reopened Genesis 1 to 3 more than once.</p>
+
+<h2>What it costs</h2>
+<p>By Grok’s own figures, its share of these five chapters came to $226, or about $1.64 a verse, <span class="nowrap">do-overs</span> included. That’s only part of the cost. Claude runs on a flat monthly plan and also helped build the system, so I can’t give a fair number per verse for it.</p>
+
+<h2>What isn’t proven yet</h2>
+<p>No professional has checked this. I’m not a Hebrew expert, and every check of the Hebrew so far was done by AI or by a script. I plan to look for a Hebrew scholar when we reach the end of Genesis. Until then, I can show how the work was checked. I can’t promise the Hebrew is right.</p>
+
+<p>This is the project I’m proudest of. It taught me how to build the rest of what I do with AI.</p>
+<p class="ask case-ask">Interested in AI workflow work? <a class="nowrap" href="mailto:timothyhall13785@gmail.com">Email me.</a></p>
+</main>
+<footer><div class="wrap bcase">
+<p>Counts are from the project’s own records, as of December 30, 2026.</p>
+<p><a href="mailto:timothyhall13785@gmail.com">timothyhall13785@gmail.com</a> · <a href="https://www.linkedin.com/in/timothy-martin-hall/">LinkedIn</a></p>
+</div></footer>
+</body>
+</html>
